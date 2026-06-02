@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>背單字卡片 App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">背單字卡片</div>
+    <nav>
+      <button id="nav-study" class="nav-btn active">學習頁</button>
+      <button id="nav-manage" class="nav-btn">管理頁</button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <section id="study-page" class="page active-page">
+      <div class="study-panel">
+        <div class="card-shell">
+          <div class="card" id="word-card">
+            <div class="card-face card-front" id="card-front">
+              <div class="card-label">英文單字</div>
+              <div class="word-text" id="word-text">Loading</div>
+            </div>
+            <div class="card-face card-back" id="card-back">
+              <div class="card-label">單字資訊</div>
+              <div class="word-info">
+                <div><strong>翻譯：</strong><span id="word-translation"></span></div>
+                <div><strong>詞性：</strong><span id="word-type"></span></div>
+                <div><strong>例句：</strong><span id="word-example"></span></div>
+                <div><strong>字根分析：</strong><span id="word-root"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="study-controls">
+          <button id="prev-btn" class="control-btn">上一個</button>
+          <button id="next-btn" class="control-btn">下一個</button>
+        </div>
+        <div class="hint-text">點擊卡片翻轉，查看背面內容。</div>
+      </div>
+    </section>
+
+    <section id="manage-page" class="page">
+      <div class="manage-panel">
+        <div class="manage-form-card">
+          <h2>新增單字</h2>
+          <form id="word-form">
+            <label>英文單字
+              <input type="text" id="input-word" placeholder="請輸入英文單字" required />
+            </label>
+            <label>翻譯
+              <input type="text" id="input-translation" placeholder="中文翻譯" />
+            </label>
+            <label>詞性
+              <input type="text" id="input-type" placeholder="詞性 (noun, verb etc.)" />
+            </label>
+            <label>例句
+              <textarea id="input-example" rows="3" placeholder="例句"></textarea>
+            </label>
+            <label>字根分析
+              <textarea id="input-root" rows="2" placeholder="字根 / 來源 / 拆解"></textarea>
+            </label>
+            <div class="form-actions">
+              <button type="button" id="auto-fill-btn" class="primary-btn">自動填入</button>
+              <button type="submit" class="primary-btn">新增單字</button>
+            </div>
+          </form>
+          <div id="auto-fill-status" class="status-text"></div>
+        </div>
+
+        <div class="manage-list-card">
+          <h2>已儲存單字</h2>
+          <div id="word-list" class="word-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
